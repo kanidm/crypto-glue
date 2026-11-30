@@ -100,7 +100,14 @@ jobs:
       - run: cargo build --target wasm32-unknown-unknown --tests
 
       - name: Test on Chromium
+        env:
+          WASM_BINDGEN_USE_BROWSER: 1
         run: wasm-pack test --headless --chrome
 
       - name: Test on Firefox
+        env:
+          WASM_BINDGEN_USE_BROWSER: 1
         run: wasm-pack test --headless --firefox
+
+      - name: Test on NodeJS
+        run: wasm-pack test --node

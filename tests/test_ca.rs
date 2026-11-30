@@ -35,8 +35,6 @@ use x509_cert::time::{Time, Validity};
 
 #[cfg(all(target_arch = "wasm32", any(target_os = "unknown", target_os = "none")))]
 use wasm_bindgen_test::*;
-#[cfg(all(target_arch = "wasm32", any(target_os = "unknown", target_os = "none")))]
-wasm_bindgen_test_configure!(run_in_browser);
 
 pub(crate) fn build_test_ca_root(
     not_before: Time,
