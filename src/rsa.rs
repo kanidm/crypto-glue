@@ -7,7 +7,8 @@ pub use rand;
 pub use rsa::{BoxedUint as BigUint, Oaep, pkcs1v15};
 pub use sha2::{Sha256, Sha384};
 
-pub const MIN_BITS: usize = 2048;
+// Per recent NIST/NSA PQC concerns, raise to 3072
+pub const MIN_BITS: usize = 3072;
 
 pub type RS256PrivateKey = PrivateKey;
 pub type RS256PublicKey = PublicKey;
